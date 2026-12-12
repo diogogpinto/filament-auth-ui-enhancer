@@ -191,6 +191,7 @@ You can customize:
 -   The [empty panel background image and its opacity](#empty-panel-background-image-and-image-opacity)
 -   The [empty panel view](#empty-panel-custom-view)
 -   Either to [show or hide empty panel on mobile](#hide-empty-panel-on-mobile-devices)
+-   The [empty panel link](#empty-panel-link)
 
 #### Empty Panel Background Image and Image Opacity
 
@@ -208,6 +209,20 @@ If you would like to change the image opacity, you can use the following method:
 
 ```php
 ->emptyPanelBackgroundImageOpacity('50%')
+```
+
+#### Empty Panel Link
+
+You can make the whole empty panel a link, for example when the background image is a marketing banner. This only applies when no custom empty panel view is set.
+
+```php
+->emptyPanelUrl('https://example.com/offer')
+```
+
+Pass `true` as the second argument to open the link in a new tab:
+
+```php
+->emptyPanelUrl('https://example.com/offer', openInNewTab: true)
 ```
 
 #### Empty Panel Background Color

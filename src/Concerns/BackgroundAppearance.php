@@ -12,6 +12,10 @@ trait BackgroundAppearance
 
     public ?string $emptyPanelBackgroundImageOpacity = '100%';
 
+    public ?string $emptyPanelUrl = null;
+
+    public bool $emptyPanelUrlOpenInNewTab = false;
+
     public function formPanelBackgroundColor(string | array $color, int $shade = 500): self
     {
         $this->formPanelBackgroundColor = $color[$shade];
@@ -58,5 +62,27 @@ trait BackgroundAppearance
     public function getEmptyPanelBackgroundImageOpacity(): ?string
     {
         return $this->emptyPanelBackgroundImageOpacity;
+    }
+
+    /**
+     * Make the whole empty panel a link, e.g. for a marketing image.
+     * Only applies when no custom empty panel view is set.
+     */
+    public function emptyPanelUrl(?string $url, bool $openInNewTab = false): self
+    {
+        $this->emptyPanelUrl = $url;
+        $this->emptyPanelUrlOpenInNewTab = $openInNewTab;
+
+        return $this;
+    }
+
+    public function getEmptyPanelUrl(): ?string
+    {
+        return $this->emptyPanelUrl;
+    }
+
+    public function getEmptyPanelUrlOpenInNewTab(): bool
+    {
+        return $this->emptyPanelUrlOpenInNewTab;
     }
 }

@@ -5,6 +5,8 @@
     $emptyPanelBackgroundImageOpacity = filament('filament-auth-ui-enhancer')->getEmptyPanelBackgroundImageOpacity();
     $showEmptyPanelOnMobile = filament('filament-auth-ui-enhancer')->getShowEmptyPanelOnMobile();
     $emptyPanelView = filament('filament-auth-ui-enhancer')->getEmptyPanelView();
+    $emptyPanelUrl = filament('filament-auth-ui-enhancer')->getEmptyPanelUrl();
+    $emptyPanelUrlOpenInNewTab = filament('filament-auth-ui-enhancer')->getEmptyPanelUrlOpenInNewTab();
 @endphp
 <x-filament-panels::layout.base :livewire="$livewire">
     <div
@@ -46,6 +48,12 @@
                     <div class="absolute inset-0 h-full w-full bg-cover bg-center"
                          style="background-image: url('{{ $emptyPanelBackgroundImageUrl }}'); opacity: {{ $emptyPanelBackgroundImageOpacity }}; background-position: center;">
                 </div>
+                @endif
+                @if($emptyPanelUrl)
+                    <a href="{{ $emptyPanelUrl }}"
+                       @if($emptyPanelUrlOpenInNewTab) target="_blank" rel="noopener noreferrer" @endif
+                       class="absolute inset-0 h-full w-full"
+                       aria-label="{{ $emptyPanelUrl }}"></a>
                 @endif
             @endif
         </div>
